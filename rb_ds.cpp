@@ -36,4 +36,5 @@ template<class T, class F> struct rb_Seg {
         for (int i = 0; i < n; i++) t[n + i] = a[i];
         for (int i = n - 1; i > 0; i--) t[i] = f(t[2 * i], t[2 * i + 1]);
     }
+    void set(int i, T v) { for (t[i += n] = v; i > 1; i >>= 1) t[i >> 1] = f(t[i & ~1], t[i | 1]); }
 };
