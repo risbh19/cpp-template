@@ -14,3 +14,7 @@ ll rb_egcd(ll a, ll b, ll& x, ll& y) {
     ll x1, y1, g = rb_egcd(b, a % b, x1, y1);
     x = y1; y = x1 - (a / b) * y1; return g;
 }
+ll rb_inv(ll a, ll m = MOD) {
+    ll x, y, g = rb_egcd(((a % m) + m) % m, m, x, y);
+    return g == 1 ? (x % m + m) % m : -1;
+}
