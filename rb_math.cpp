@@ -84,4 +84,5 @@ struct rb_Mint {
     friend rb_Mint operator+(rb_Mint a, const rb_Mint& b) { return a += b; }
     friend rb_Mint operator-(rb_Mint a, const rb_Mint& b) { return a -= b; }
     friend rb_Mint operator*(rb_Mint a, const rb_Mint& b) { return a *= b; }
+    friend rb_Mint operator/(rb_Mint a, const rb_Mint& b) { return a /= b; }
 };
