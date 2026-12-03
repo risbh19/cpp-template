@@ -77,4 +77,5 @@ struct rb_Mint {
     rb_Mint(ll x = 0) { v = x % MOD; if (v < 0) v += MOD; }
     rb_Mint& operator+=(const rb_Mint& o) { v += o.v; if (v >= MOD) v -= MOD; return *this; }
     rb_Mint& operator-=(const rb_Mint& o) { v -= o.v; if (v < 0) v += MOD; return *this; }
+    rb_Mint& operator*=(const rb_Mint& o) { v = v * o.v % MOD; return *this; }
 };
