@@ -38,3 +38,17 @@ struct rb_Comb {
         return f[n] * inv_f[k] % m * inv_f[n - k] % m;
     }
 };
+
+// rb_sieve: linear sieve, fills rb_spf (smallest prime factor) and rb_primes | O(n)
+// rb_sieve(1e6); rb_spf[x] is the smallest prime factor of x (0 for x < 2).
+vi rb_spf, rb_primes;
+void rb_sieve(int n) {
+    rb_spf.assign(n + 1, 0); rb_primes.clear();
+    for (int i = 2; i <= n; i++) {
+        if (!rb_spf[i]) { rb_spf[i] = i; rb_primes.push_back(i); }
+        for (int p : rb_primes) {
+            if (p > rb_spf[i] || (ll)i * p > n) break;
+            rb_spf[i * p] = p;
+        }
+    }
+}
