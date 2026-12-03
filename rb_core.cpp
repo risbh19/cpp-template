@@ -28,6 +28,17 @@ template<class A, class B> ostream& operator<<(ostream& o, const pair<A, B>& p) 
 #define dbg(x) ((void)0)
 #endif
 
+// Anti-hack hash. Use: unordered_map<ll,int,rb_hash> mp; mp.reserve(1 << 18);
+struct rb_hash {
+    static inline const ull R = chrono::steady_clock::now().time_since_epoch().count();
+    static ull mix(ull x) {  // splitmix64 finalizer
+        x += 0x9e3779b97f4a7c15ULL;
+        x = (x ^ (x >> 30)) * 0xbf58476d1ce4e5b9ULL;
+        x = (x ^ (x >> 27)) * 0x94d049bb133111ebULL;
+        return x ^ (x >> 31);
+    }
+};
+
 void solve() {
     // Read one test case and write its answer here.
 
