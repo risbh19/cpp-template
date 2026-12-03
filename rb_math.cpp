@@ -21,3 +21,4 @@ ll rb_inv(ll a, ll m = MOD) {
 
 // rb_gcd / rb_lcm | O(log) | rb_lcm(4, 6) == 12.  lcm(0, x) = 0 (avoids divide-by-zero).
 ll rb_gcd(ll a, ll b) { return std::gcd(a, b); }
+ll rb_lcm(ll a, ll b) { return (a == 0 || b == 0) ? 0 : a / std::gcd(a, b) * b; }  // result may exceed ll
