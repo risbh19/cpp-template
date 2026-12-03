@@ -12,6 +12,15 @@ const ll MOD = 1'000'000'007LL;  // switch to 998244353 when the statement says 
 const ll INF = 4'000'000'000'000'000'000LL;  // Keep finite path costs below this sentinel.
 const int IINF = 1'000'000'000;  // 2 * IINF still fits in int
 
+#ifdef LOCAL  // only active with -DLOCAL; on Codeforces this vanishes
+template<class A, class B> ostream& operator<<(ostream& o, const pair<A, B>& p);
+template<class A, class B> ostream& operator<<(ostream& o, const pair<A, B>& p) {
+    return o << '(' << p.first << ", " << p.second << ')';
+}
+#define dbg(x) (cerr << "[" #x "] = " << (x) << endl)  // one expression per dbg, no commas
+#else
+#define dbg(x) ((void)0)
+#endif
 
 void solve() {
     // Read one test case and write its answer here.
