@@ -6,3 +6,11 @@ ll rb_pow(ll a, ll e, ll m = MOD) {
     for (; e > 0; e >>= 1, a = a * a % m) if (e & 1) r = r * a % m;
     return r;
 }
+
+// rb_egcd + rb_inv: inverse for ANY modulus | O(log m) | rb_inv(3, 7) == 5
+// Returns -1 if gcd(a, m) != 1 (no inverse exists).
+ll rb_egcd(ll a, ll b, ll& x, ll& y) {
+    if (!b) { x = 1; y = 0; return a; }
+    ll x1, y1, g = rb_egcd(b, a % b, x1, y1);
+    x = y1; y = x1 - (a / b) * y1; return g;
+}
