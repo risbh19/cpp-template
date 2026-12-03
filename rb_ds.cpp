@@ -12,4 +12,5 @@ struct rb_DSU {
         if (s[x] < s[y]) swap(x, y);
         p[y] = x; s[x] += s[y]; comps--; return true;
     }
+    bool same(int x, int y) { return find(x) == find(y); }
 };
