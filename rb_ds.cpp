@@ -21,4 +21,5 @@ struct rb_DSU {
 template<class T> struct rb_BIT {
     int n; vector<T> t;
     rb_BIT(int n_ = 0) : n(n_), t(n_ + 1, T()) {}
+    void add(int i, T v) { for (++i; i <= n; i += i & -i) t[i] += v; }  // i must be in [0, n)
 };
