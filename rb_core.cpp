@@ -1,0 +1,24 @@
+// GNU C++17 competitive programming template
+#include <bits/stdc++.h>
+using namespace std;
+using ll = long long; using ull = unsigned long long;
+using pii = pair<int, int>; using pll = pair<ll, ll>;
+using vi = vector<int>; using vll = vector<ll>;
+#define all(x) (x).begin(), (x).end()
+#define sz(x) ((int)(x).size())
+#define rep(i, a, b) for (int i = (a); i < (b); i++)
+
+const ll MOD = 1'000'000'007LL;  // switch to 998244353 when the statement says so
+const ll INF = 4'000'000'000'000'000'000LL;  // Keep finite path costs below this sentinel.
+const int IINF = 1'000'000'000;  // 2 * IINF still fits in int
+
+
+void solve() {
+    // Read one test case and write its answer here.
+
+}
+int main() {
+    ios::sync_with_stdio(false); cin.tie(nullptr);
+    int tc = 1; if (!(cin >> tc)) return 0;  // For single-case input, replace this line with int tc = 1;
+    while (tc--) solve();
+}
