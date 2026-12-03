@@ -22,4 +22,5 @@ template<class T> struct rb_BIT {
     int n; vector<T> t;
     rb_BIT(int n_ = 0) : n(n_), t(n_ + 1, T()) {}
     void add(int i, T v) { for (++i; i <= n; i += i & -i) t[i] += v; }  // i must be in [0, n)
+    T pre(int i) const { T r = T(); for (++i; i > 0; i -= i & -i) r += t[i]; return r; }  // sum a[0..i], pre(-1) = 0
 };
