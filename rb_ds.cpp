@@ -5,4 +5,5 @@ struct rb_DSU {
     vi p, s; int comps;
     rb_DSU(int n = 0) { init(n); }
     void init(int n) { p.resize(n); iota(all(p), 0); s.assign(n, 1); comps = n; }
+    int find(int x) { while (p[x] != x) { p[x] = p[p[x]]; x = p[x]; } return x; }
 };
