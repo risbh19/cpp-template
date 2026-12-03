@@ -80,4 +80,5 @@ struct rb_Mint {
     rb_Mint& operator*=(const rb_Mint& o) { v = v * o.v % MOD; return *this; }
     rb_Mint pow(ll e) const { rb_Mint r(1), b = *this; for (; e > 0; e >>= 1, b *= b) if (e & 1) r *= b; return r; }
     rb_Mint inv() const { return pow(MOD - 2); }  // undefined if v == 0
+    rb_Mint& operator/=(const rb_Mint& o) { return *this *= o.inv(); }
 };
