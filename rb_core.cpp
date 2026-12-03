@@ -37,6 +37,7 @@ struct rb_hash {
         x = (x ^ (x >> 27)) * 0x94d049bb133111ebULL;
         return x ^ (x >> 31);
     }
+    size_t operator()(ull x) const { return mix(x + R); }
 };
 
 void solve() {
