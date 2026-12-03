@@ -1,0 +1,7 @@
+// rb_ds.cpp
+// rb_DSU: path halving (iterative path compression) + union by size | ~O(alpha(n)) per op
+// rb_DSU d(n); d.unite(a, b); d.same(a, b); d.comps -> number of components
+struct rb_DSU {
+    vi p, s; int comps;
+    void init(int n) { p.resize(n); iota(all(p), 0); s.assign(n, 1); comps = n; }
+};
