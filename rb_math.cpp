@@ -60,3 +60,12 @@ vector<pii> rb_factor_spf(int x) {
     while (x > 1) { int p = rb_spf[x], c = 0; while (x % p == 0) x /= p, c++; f.push_back({p, c}); }
     return f;
 }
+
+// rb_factor: trial-division factorization, no sieve | O(sqrt x) | fine for x <= ~1e12
+vector<pair<ll, int>> rb_factor(ll x) {
+    vector<pair<ll, int>> f;
+    for (ll p = 2; p * p <= x; p++)
+        if (x % p == 0) { int c = 0; while (x % p == 0) x /= p, c++; f.push_back({p, c}); }
+    if (x > 1) f.push_back({x, 1});
+    return f;
+}
