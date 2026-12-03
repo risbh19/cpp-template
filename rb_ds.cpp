@@ -32,4 +32,8 @@ template<class T> struct rb_BIT {
 template<class T, class F> struct rb_Seg {
     int n; T id; F f; vector<T> t;
     rb_Seg(int n_, T id_, F f_) : n(n_), id(id_), f(f_), t(2 * n_, id_) {}
+    void build(const vector<T>& a) {
+        for (int i = 0; i < n; i++) t[n + i] = a[i];
+        for (int i = n - 1; i > 0; i--) t[i] = f(t[2 * i], t[2 * i + 1]);
+    }
 };
