@@ -18,3 +18,6 @@ ll rb_inv(ll a, ll m = MOD) {
     ll x, y, g = rb_egcd(((a % m) + m) % m, m, x, y);
     return g == 1 ? (x % m + m) % m : -1;
 }
+
+// rb_gcd / rb_lcm | O(log) | rb_lcm(4, 6) == 12.  lcm(0, x) = 0 (avoids divide-by-zero).
+ll rb_gcd(ll a, ll b) { return std::gcd(a, b); }
