@@ -13,4 +13,5 @@ struct rb_DSU {
         p[y] = x; s[x] += s[y]; comps--; return true;
     }
     bool same(int x, int y) { return find(x) == find(y); }
+    int size(int x) { return s[find(x)]; }
 };
