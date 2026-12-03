@@ -69,3 +69,10 @@ vector<pair<ll, int>> rb_factor(ll x) {
     if (x > 1) f.push_back({x, 1});
     return f;
 }
+
+// rb_Mint: modular integer using global MOD (must be prime for '/') | each op O(1), '/' O(log MOD)
+// rb_Mint a = 5, b = 7; cout << a * b / a;   // 7
+struct rb_Mint {
+    ll v;
+    rb_Mint(ll x = 0) { v = x % MOD; if (v < 0) v += MOD; }
+};
