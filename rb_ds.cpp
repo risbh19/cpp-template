@@ -15,3 +15,10 @@ struct rb_DSU {
     bool same(int x, int y) { return find(x) == find(y); }
     int size(int x) { return s[find(x)]; }
 };
+
+// rb_BIT: Fenwick, 0-indexed API | update/query O(log n)
+// rb_BIT<ll> bit(n); bit.add(i, v); bit.range(l, r) = sum a[l..r] inclusive
+template<class T> struct rb_BIT {
+    int n; vector<T> t;
+    rb_BIT(int n_ = 0) : n(n_), t(n_ + 1, T()) {}
+};
