@@ -33,4 +33,8 @@ struct rb_Comb {
         inv_f[n] = rb_pow(f[n], m - 2, m);
         for (int i = n; i > 0; i--) inv_f[i - 1] = inv_f[i] * i % m;
     }
+    ll C(int n, int k) const {
+        if (n < 0 || k < 0 || k > n) return 0;
+        return f[n] * inv_f[k] % m * inv_f[n - k] % m;
+    }
 };
