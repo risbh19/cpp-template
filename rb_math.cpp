@@ -86,4 +86,5 @@ struct rb_Mint {
     friend rb_Mint operator*(rb_Mint a, const rb_Mint& b) { return a *= b; }
     friend rb_Mint operator/(rb_Mint a, const rb_Mint& b) { return a /= b; }
     friend ostream& operator<<(ostream& o, const rb_Mint& a) { return o << a.v; }
+    friend istream& operator>>(istream& i, rb_Mint& a) { ll x; i >> x; a = rb_Mint(x); return i; }
 };
