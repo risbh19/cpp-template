@@ -14,6 +14,12 @@ const int IINF = 1'000'000'000;  // 2 * IINF still fits in int
 
 #ifdef LOCAL  // only active with -DLOCAL; on Codeforces this vanishes
 template<class A, class B> ostream& operator<<(ostream& o, const pair<A, B>& p);
+template<class T, class = decltype(declval<T>().begin()), class = enable_if_t<!is_same_v<T, string>>>
+ostream& operator<<(ostream& o, const T& c) {
+    o << '{'; bool f = 0;
+    for (auto& e : c) { if (f) o << ", "; f = 1; o << e; }
+    return o << '}';
+}
 template<class A, class B> ostream& operator<<(ostream& o, const pair<A, B>& p) {
     return o << '(' << p.first << ", " << p.second << ')';
 }
