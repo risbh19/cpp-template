@@ -22,3 +22,15 @@ ll rb_inv(ll a, ll m = MOD) {
 // rb_gcd / rb_lcm | O(log) | rb_lcm(4, 6) == 12.  lcm(0, x) = 0 (avoids divide-by-zero).
 ll rb_gcd(ll a, ll b) { return std::gcd(a, b); }
 ll rb_lcm(ll a, ll b) { return (a == 0 || b == 0) ? 0 : a / std::gcd(a, b) * b; }  // result may exceed ll
+
+// rb_Comb: factorials + nCr | build O(n), query O(1) | rb_Comb cb(2e5 + 5); cb.C(5, 2) == 10
+// REQUIRES prime modulus and n < modulus. C(n, k) = 0 if k < 0 or k > n.
+struct rb_Comb {
+    vll f, inv_f; ll m;
+    rb_Comb(int n, ll m_ = MOD) : f(n + 1), inv_f(n + 1), m(m_) {
+        f[0] = 1;
+        for (int i = 1; i <= n; i++) f[i] = f[i - 1] * i % m;
+        inv_f[n] = rb_pow(f[n], m - 2, m);
+        for (int i = n; i > 0; i--) inv_f[i - 1] = inv_f[i] * i % m;
+    }
+};
