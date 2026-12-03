@@ -52,3 +52,11 @@ void rb_sieve(int n) {
         }
     }
 }
+
+// rb_factor_spf: factorize x <= sieve limit | O(log x) | needs rb_sieve first. Returns {prime, exponent}.
+// Edge: x = 1 -> empty vector.
+vector<pii> rb_factor_spf(int x) {
+    vector<pii> f;
+    while (x > 1) { int p = rb_spf[x], c = 0; while (x % p == 0) x /= p, c++; f.push_back({p, c}); }
+    return f;
+}
