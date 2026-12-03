@@ -3,5 +3,6 @@
 // rb_DSU d(n); d.unite(a, b); d.same(a, b); d.comps -> number of components
 struct rb_DSU {
     vi p, s; int comps;
+    rb_DSU(int n = 0) { init(n); }
     void init(int n) { p.resize(n); iota(all(p), 0); s.assign(n, 1); comps = n; }
 };
