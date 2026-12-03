@@ -82,4 +82,5 @@ struct rb_Mint {
     rb_Mint inv() const { return pow(MOD - 2); }  // undefined if v == 0
     rb_Mint& operator/=(const rb_Mint& o) { return *this *= o.inv(); }
     friend rb_Mint operator+(rb_Mint a, const rb_Mint& b) { return a += b; }
+    friend rb_Mint operator-(rb_Mint a, const rb_Mint& b) { return a -= b; }
 };
