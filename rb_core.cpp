@@ -45,10 +45,14 @@ struct rb_hash {
 
 void solve() {
     // Read one test case and write its answer here.
-
 }
 int main() {
-    ios::sync_with_stdio(false); cin.tie(nullptr);
-    int tc = 1; if (!(cin >> tc)) return 0;  // For single-case input, replace this line with int tc = 1;
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    // For decimal answers, choose the precision required by the statement:
+    // cout << fixed << setprecision(10);
+    // Use '\n' for line breaks. Flush explicitly for interactive problems.
+    int tc = 1;
+    if (!(cin >> tc)) return 0;  // Remove this read for single-case problems.
     while (tc--) solve();
 }
