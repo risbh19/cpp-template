@@ -75,4 +75,5 @@ vector<pair<ll, int>> rb_factor(ll x) {
 struct rb_Mint {
     ll v;
     rb_Mint(ll x = 0) { v = x % MOD; if (v < 0) v += MOD; }
+    rb_Mint& operator+=(const rb_Mint& o) { v += o.v; if (v >= MOD) v -= MOD; return *this; }
 };
