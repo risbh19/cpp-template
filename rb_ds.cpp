@@ -25,3 +25,11 @@ template<class T> struct rb_BIT {
     T pre(int i) const { T r = T(); for (++i; i > 0; i -= i & -i) r += t[i]; return r; }  // sum a[0..i], pre(-1) = 0
     T range(int l, int r) const { return l > r ? T() : pre(r) - pre(l - 1); }
 };
+
+// rb_Seg: iterative segment tree, point set + range query on [l, r) | O(log n) each
+// Any associative f (non-commutative OK). Sum: rb_Seg st(n, 0LL, [](ll a, ll b){ return a + b; });
+// Min: rb_Seg st(n, (ll)INF, [](ll a, ll b){ return min(a, b); });  st.build(a); st.set(i, v); st.query(l, r);
+template<class T, class F> struct rb_Seg {
+    int n; T id; F f; vector<T> t;
+    rb_Seg(int n_, T id_, F f_) : n(n_), id(id_), f(f_), t(2 * n_, id_) {}
+};
