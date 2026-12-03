@@ -38,6 +38,9 @@ struct rb_hash {
         return x ^ (x >> 31);
     }
     size_t operator()(ull x) const { return mix(x + R); }
+    template<class A, class B> size_t operator()(const pair<A, B>& p) const {
+        return mix(mix((ull)p.first + R) ^ (ull)p.second);
+    }
 };
 
 void solve() {
